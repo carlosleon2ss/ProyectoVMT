@@ -1,0 +1,13 @@
+<div class="layout-wrapper">
+  <!-- Columna izquierda: Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Columna derecha: Header arriba + Contenido abajo -->
+  <div class="right-panel">
+    <app-header></app-header>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

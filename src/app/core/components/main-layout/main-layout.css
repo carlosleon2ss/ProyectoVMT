@@ -1,0 +1,22 @@
+/* En main-layout.css */
+.layout-wrapper {
+  display: flex;
+  height: 100vh;      /* <-- En lugar de min-height, fija el alto a la ventana */
+  overflow: hidden;   /* <-- Evita que toda la página entera haga scroll */
+  width: 100%;
+  background-color: #F4F6F8;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;      /* <-- Ocupa el alto de la pantalla */
+}
+
+.page-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;   /* <-- Aquí es donde ocurrirá el scroll vertical */
+}

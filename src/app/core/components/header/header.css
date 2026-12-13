@@ -1,0 +1,134 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 2rem;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  box-sizing: border-box;
+}
+
+/* --- Buscador --- */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  color: #64748B;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 18px 10px 44px;
+  background-color: #F1F5F9;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 14px;
+  color: #1E293B;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-box input::placeholder {
+  color: #64748B;
+}
+
+.search-box input:focus {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  box-shadow: 0 0 0 3px rgba(244, 190, 29, 0.15);
+}
+
+/* --- Contenedor Derecho --- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-right: 2rem;
+}
+
+.icon-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #475569;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.icon-btn:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+/* Badge rojo del contador */
+.badge-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #EF4444;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF; /* Crea el aro blanco alrededor del círculo rojo */
+}
+
+/* Línea separadora vertical */
+.divider {
+  width: 1px;
+  height: 28px;
+  background-color: #E2E8F0;
+}
+
+/* Perfil de usuario */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  text-align: right; /* Alinea el nombre y correo hacia la derecha */
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.user-email {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.role-badge {
+  background-color: #F4BE1D;
+  color: #0B192C;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
