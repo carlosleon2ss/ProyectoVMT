@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 interface MenuItem {
@@ -19,7 +19,9 @@ interface MenuSection {
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
-export class Sidebar {
+export class Sidebar implements OnInit {
+  isDark = false;
+
   secciones: MenuSection[] = [
     {
       titulo: 'GENERAL',
@@ -51,4 +53,19 @@ export class Sidebar {
       ]
     }
   ];
+  ngOnInit(): void {
+    const savedTheme = localStorage.getItem('vmt-theme');
+    this.isDark = savedTheme === 'dark';
+    this.applyTheme();
+  }
+
+  toggleTheme(): void {
+    this.isDark = !this.isDark;
+    localStorage.setItem('vmt-theme', this.isDark ? 'dark' : 'light');
+    this.applyTheme();
+  }
+
+  private applyTheme(): void {
+    document.documentElement.classList.toggle('dark-theme', this.isDark);
+  }
 }

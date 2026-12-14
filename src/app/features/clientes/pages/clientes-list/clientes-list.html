@@ -1,1 +1,201 @@
-<p>clientes-list works!</p>
+<section class="clientes-page">
+  <!-- Encabezado -->
+  <div class="page-header">
+    <h1>Clientes</h1>
+    <p class="subtitle">{{ clientes.length }} clientes activos</p>
+    <div class="accent-bar"></div>
+  </div>
+
+  <!-- Barra de herramientas: Buscador + Toggle Vista + Botón Nuevo cliente -->
+  <div class="toolbar">
+    <div class="search-input-wrap">
+      <svg class="icon-search" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="text"
+        placeholder="Buscar cliente..."
+        [value]="terminoBusqueda"
+        (input)="onBuscar($event)"
+      />
+    </div>
+
+    <div class="toolbar-right">
+      <div class="view-toggle" role="group" aria-label="Cambiar vista">
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="vistaActual === 'tarjetas'"
+          (click)="cambiarVista('tarjetas')"
+        >
+          Tarjetas
+        </button>
+        <button
+          type="button"
+          class="toggle-btn"
+          [class.active]="vistaActual === 'lista'"
+          (click)="cambiarVista('lista')"
+        >
+          Lista
+        </button>
+      </div>
+
+      <button type="button" class="btn-primary" (click)="abrirModal()">
+        + Nuevo cliente
+      </button>
+    </div>
+  </div>
+
+  <!-- Vista en Tarjetas -->
+  @if (vistaActual === 'tarjetas') {
+    <div class="cards-grid">
+      @for (cliente of clientesFiltrados; track cliente.id) {
+        <article class="client-card">
+          <div class="card-top">
+            <div class="card-badge-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <path d="M9 22v-4h6v4"></path>
+                <path d="M8 6h.01"></path>
+                <path d="M16 6h.01"></path>
+                <path d="M8 10h.01"></path>
+                <path d="M16 10h.01"></path>
+              </svg>
+            </div>
+            <div class="card-titles">
+              <h2>{{ cliente.nombre }}</h2>
+              <span>{{ cliente.sector }}</span>
+            </div>
+          </div>
+
+          <div class="card-metrics">
+            <div>
+              <div class="metric-number">{{ cliente.colaboradoresActivos }}</div>
+              <div class="metric-label">
+                {{ cliente.colaboradoresActivos === 1 ? 'colaborador activo' : 'colaboradores activos' }}
+              </div>
+            </div>
+
+            <div class="avatars">
+              @for (ini of cliente.iniciales; track ini) {
+                <span class="avatar-circle">{{ ini }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="roles-list">
+            @for (rol of cliente.roles; track rol) {
+              <span class="role-chip">{{ rol }}</span>
+            }
+          </div>
+
+          <div class="card-footer">
+            @if (cliente.estadoVencimiento) {
+              <span class="due-pill">{{ cliente.estadoVencimiento }}</span>
+            } @else {
+              <span class="due-date">Vence {{ cliente.venceFecha }}</span>
+            }
+            <span class="detail-link">Ver detalle →</span>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-msg">No se encontraron clientes con ese criterio.</p>
+      }
+    </div>
+  } @else {
+    <!-- Vista en Lista -->
+    <div class="table-wrap">
+      <table class="clients-table">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Sector</th>
+            <th>Responsable</th>
+            <th>Colaboradores</th>
+            <th>Tarifa mensual</th>
+            <th>Vencimiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of clientesFiltrados; track cliente.id) {
+            <tr>
+              <td><strong>{{ cliente.nombre }}</strong></td>
+              <td>{{ cliente.sector }}</td>
+              <td>{{ cliente.responsable }}</td>
+              <td>{{ cliente.colaboradoresActivos }}</td>
+              <td>${{ cliente.tarifaMensual }}</td>
+              <td>{{ cliente.estadoVencimiento || cliente.venceFecha }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="empty-msg">No se encontraron clientes con ese criterio.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- Modal: Nuevo cliente -->
+  @if (modalAbierto) {
+    <div class="modal-backdrop" (click)="cerrarModal()">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>Nuevo cliente</h2>
+          <button type="button" class="close-btn" (click)="cerrarModal()" aria-label="Cerrar">×</button>
+        </div>
+
+        <form [formGroup]="clienteForm" (ngSubmit)="guardarCliente()" class="modal-form">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input id="nombre" type="text" formControlName="nombre" />
+            @if (clienteForm.controls.nombre.touched && clienteForm.controls.nombre.invalid) {
+              <small class="error-text">El nombre es obligatorio.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="sector">Industria / sector</label>
+            <input id="sector" type="text" formControlName="sector" placeholder="Banca, Seguros, Retail..." />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="responsable">Responsable</label>
+              <input id="responsable" type="text" formControlName="responsable" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" type="text" formControlName="telefono" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo *</label>
+            <input id="correo" type="email" formControlName="correo" />
+            @if (clienteForm.controls.correo.touched && clienteForm.controls.correo.invalid) {
+              <small class="error-text">Ingresa un correo válido.</small>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inicioRelacion">Inicio de relación</label>
+              <input id="inicioRelacion" type="date" formControlName="inicioRelacion" />
+            </div>
+            <div class="form-group">
+              <label for="tarifaMensual">Tarifa mensual (USD)</label>
+              <input id="tarifaMensual" type="number" formControlName="tarifaMensual" />
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-cancel" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn-submit">Guardar cliente</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</section>

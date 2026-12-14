@@ -1,3 +1,4 @@
+/* Barra lateral fija a la izquierda con fondo oscuro y distribución vertical */
 .sidebar {
   position: sticky;
   top: 0;
@@ -20,11 +21,12 @@
   padding: 0 0.5rem 1.75rem 0.5rem;
 }
 
+/* Cuadro inicial "V" con el color de acento global (--accent) y texto blanco */
 .brand-logo {
   width: 40px;
   height: 40px;
-  background-color: #F4BE1D;
-  color: #0B192C;
+  background-color: var(--accent);
+  color: #FFFFFF;
   font-size: 18px;
   font-weight: 800;
   border-radius: 12px;
@@ -50,8 +52,9 @@
 }
 
 /* --- Navegación --- */
+/* Ocupa el espacio disponible y empuja el botón de tema y el footer hacia abajo */
 .menu-nav {
-  flex: 1; /* Empuja el sidebar-footer hacia el final */
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -100,20 +103,51 @@
   color: #FFFFFF;
 }
 
-/* Estado Activo (Amarillo dorado) */
+/* Estado Activo: resalta la ruta actual con el color de acento global (--accent) */
 .menu-item.active {
-  background-color: #F4BE1D;
-  color: #0B192C;
+  background-color: var(--accent);
+  color: #FFFFFF;
   font-weight: 600;
 }
 
 .menu-item.active svg {
-  color: #0B192C;
+  color: #FFFFFF;
+}
+
+/* --- Selector de tema (solo ícono sobre el footer) --- */
+/* Contenedor del botón para alternar entre tema claro y oscuro sin texto */
+.theme-switcher-row {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 0.5rem 0.5rem;
+}
+
+/* Botón compacto con ícono de luna/sol para cambiar el tema */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Resalta el borde con el color de acento al pasar el cursor */
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent);
+  color: #FFFFFF;
 }
 
 /* --- Tarjeta Inferior --- */
+/* Tarjeta informativa fija al fondo del sidebar */
 .sidebar-footer {
-  margin-top: 2rem;
+  margin-top: 0.75rem;
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
