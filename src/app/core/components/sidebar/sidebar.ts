@@ -19,9 +19,7 @@ interface MenuSection {
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
-export class Sidebar implements OnInit {
-  isDark = false;
-
+export class Sidebar {
   secciones: MenuSection[] = [
     {
       titulo: 'GENERAL',
@@ -53,19 +51,4 @@ export class Sidebar implements OnInit {
       ]
     }
   ];
-  ngOnInit(): void {
-    const savedTheme = localStorage.getItem('vmt-theme');
-    this.isDark = savedTheme === 'dark';
-    this.applyTheme();
-  }
-
-  toggleTheme(): void {
-    this.isDark = !this.isDark;
-    localStorage.setItem('vmt-theme', this.isDark ? 'dark' : 'light');
-    this.applyTheme();
-  }
-
-  private applyTheme(): void {
-    document.documentElement.classList.toggle('dark-theme', this.isDark);
-  }
 }
