@@ -5,7 +5,14 @@ import { Cliente } from '../../models/cliente.model';
   selector: 'app-cliente-card',
   standalone: true,
   template: `
-    <article class="client-card" (click)="seleccionar.emit(cliente())">
+    <article
+      class="client-card"
+      role="link"
+      tabindex="0"
+      [attr.aria-label]="'Ver detalle de ' + cliente().nombre"
+      (click)="seleccionar.emit(cliente())"
+      (keydown.enter)="seleccionar.emit(cliente())"
+      (keydown.space)="$event.preventDefault(); seleccionar.emit(cliente())">
       <div class="card-top">
         <div class="card-badge-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

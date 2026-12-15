@@ -1,0 +1,149 @@
+<section class="detalle-page">
+  <a class="back-link" routerLink="/clientes">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Volver a clientes
+  </a>
+
+  @if (cliente(); as c) {
+    <header class="detalle-header">
+      <div class="header-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+          <path d="M9 22v-4h6v4"></path>
+          <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01"></path>
+        </svg>
+      </div>
+      <div class="header-titles">
+        <h1>{{ c.nombre }}</h1>
+        <p>{{ c.sector }}</p>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-accent">{{ activos().length }} {{ activos().length === 1 ? 'activo' : 'activos' }}</span>
+        <span class="badge">{{ historial().length }} en histórico</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Secciones del cliente">
+      @for (p of pestanas(); track p.id) {
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          [class.active]="pestanaActiva() === p.id"
+          [attr.aria-selected]="pestanaActiva() === p.id"
+          (click)="pestanaActiva.set(p.id)">
+          {{ p.etiqueta }}
+        </button>
+      }
+    </div>
+
+    @switch (pestanaActiva()) {
+      @case ('general') {
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Contacto</h2>
+            <dl class="info-list">
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <div><dt>Responsable</dt><dd>{{ c.responsable || '—' }}</dd></div>
+              </div>
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+                <div><dt>Correo</dt><dd>{{ c.correo || '—' }}</dd></div>
+              </div>
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <div><dt>Teléfono</dt><dd>{{ c.telefono || '—' }}</dd></div>
+              </div>
+            </dl>
+          </section>
+
+          <section class="panel">
+            <h2>Relación comercial</h2>
+            <dl class="info-list">
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <div><dt>Inicio de relación</dt><dd>{{ c.inicioRelacion || '—' }}</dd></div>
+              </div>
+              <div class="info-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <div><dt>Tarifa mensual referencial</dt><dd>{{ c.tarifaMensual | currency:'USD':'symbol':'1.0-0' }}</dd></div>
+              </div>
+            </dl>
+          </section>
+        </div>
+      }
+
+      @case ('financiero') {
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Facturación</h2>
+            <dl class="info-list">
+              <div class="info-item">
+                <div><dt>Tarifa mensual referencial</dt><dd>{{ c.tarifaMensual | currency:'USD':'symbol':'1.0-0' }}</dd></div>
+              </div>
+              <div class="info-item">
+                <div><dt>Proyección anual</dt><dd>{{ c.tarifaMensual * 12 | currency:'USD':'symbol':'1.0-0' }}</dd></div>
+              </div>
+            </dl>
+          </section>
+        </div>
+      }
+
+      @case ('activos') {
+        <section class="panel">
+          <h2>Colaboradores activos</h2>
+          @for (a of activos(); track a.id) {
+            <div class="person-row">
+              <span class="avatar">{{ a.iniciales }}</span>
+              <div class="person-info"><strong>{{ a.nombre }}</strong><span>{{ a.rol }}</span></div>
+              <span class="person-date">Desde {{ a.desde }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Este cliente no tiene colaboradores activos.</p>
+          }
+        </section>
+      }
+
+      @case ('historial') {
+        <section class="panel">
+          <h2>Colaboradores anteriores</h2>
+          @for (a of historial(); track a.id) {
+            <div class="person-row">
+              <span class="avatar avatar-muted">{{ a.iniciales }}</span>
+              <div class="person-info"><strong>{{ a.nombre }}</strong><span>{{ a.rol }}</span></div>
+              <span class="person-date">{{ a.desde }} → {{ a.hasta }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Aún no hay colaboradores en el histórico.</p>
+          }
+        </section>
+      }
+
+      @case ('contratos') {
+        <section class="panel">
+          <h2>Contratos</h2>
+          @for (ct of contratos(); track ct.id) {
+            <div class="person-row">
+              <div class="person-info"><strong>{{ ct.nombre }}</strong><span>{{ ct.inicio }} → {{ ct.fin }}</span></div>
+              <span class="badge" [class.badge-accent]="ct.estado !== 'Vigente'">{{ ct.estado }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Este cliente no tiene contratos registrados.</p>
+          }
+        </section>
+      }
+    }
+  } @else if (cliente() === null) {
+    <div class="panel state-box">
+      <h2>No encontramos este cliente</h2>
+      <p class="empty-msg">Puede que se haya eliminado o que el enlace sea incorrecto.</p>
+      <a class="back-link" routerLink="/clientes">Volver al listado</a>
+    </div>
+  } @else {
+    <p class="empty-msg">Cargando cliente...</p>
+  }
+</section>

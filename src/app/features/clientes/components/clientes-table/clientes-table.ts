@@ -19,7 +19,11 @@ import { Cliente } from '../../models/cliente.model';
         </thead>
         <tbody>
           @for (cliente of clientes(); track cliente.id) {
-            <tr (click)="seleccionar.emit(cliente)">
+            <tr
+              tabindex="0"
+              [attr.aria-label]="'Ver detalle de ' + cliente.nombre"
+              (click)="seleccionar.emit(cliente)"
+              (keydown.enter)="seleccionar.emit(cliente)">
               <td><strong>{{ cliente.nombre }}</strong></td>
               <td>{{ cliente.sector }}</td>
               <td>{{ cliente.responsable }}</td>

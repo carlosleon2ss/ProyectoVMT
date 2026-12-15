@@ -10,6 +10,7 @@ import { AnalisisHome } from './features/analisis/pages/analisis-home/analisis-h
 import { EvaluacionesList } from './features/evaluaciones/pages/evaluaciones-list/evaluaciones-list';
 import { PlanCarreraList } from './features/plan-carrera/pages/plan-carrera-list/plan-carrera-list';
 import { DashboardHome } from './features/dashboard/pages/dashboard-home/dashboard-home';
+import { ClienteDetalle } from './features/clientes/pages/cliente-detalle/cliente-detalle';
 
 export const routes: Routes = [
   {
@@ -32,6 +33,10 @@ export const routes: Routes = [
       {
         path: 'clientes',
         component: ClientesList
+      },
+      {
+        path: 'clientes/:id',
+        component: ClienteDetalle
       },
       {
         path: 'dashboard',

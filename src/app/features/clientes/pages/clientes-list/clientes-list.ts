@@ -1,11 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ClienteCard } from '../../components/cliente-card/cliente-card';
 import { ClientesTable } from '../../components/clientes-table/clientes-table';
 import { ClienteModal } from '../../components/cliente-modal/cliente-modal';
 import { ClientesService } from '../../services/clientes';
-import { Cliente, NuevoClienteDTO } from '../../models/cliente.model';  
+import { Cliente, NuevoClienteDTO } from '../../models/cliente.model';
 
 @Component({
   selector: 'app-clientes-list',
@@ -16,6 +15,7 @@ import { Cliente, NuevoClienteDTO } from '../../models/cliente.model';
 })
 export class ClientesList {
   protected clientesService = inject(ClientesService);
+  private router = inject(Router);
 
   terminoBusqueda = signal('');
   vistaActual = signal<'tarjetas' | 'lista'>('tarjetas');
@@ -40,6 +40,6 @@ export class ClientesList {
   }
 
   verDetalle(cliente: Cliente): void {
-    console.log('Cliente seleccionado:', cliente);
+    this.router.navigate(['/clientes', cliente.id]);
   }
 }
