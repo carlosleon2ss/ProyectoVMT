@@ -11,62 +11,45 @@ import { EvaluacionesList } from './features/evaluaciones/pages/evaluaciones-lis
 import { PlanCarreraList } from './features/plan-carrera/pages/plan-carrera-list/plan-carrera-list';
 import { DashboardHome } from './features/dashboard/pages/dashboard-home/dashboard-home';
 import { ClienteDetalle } from './features/clientes/pages/cliente-detalle/cliente-detalle';
+import { Login } from './features/auth/login/login';
+import { authGuard } from './core/guards/auth.guard';
+import { guestGuard } from './core/guards/guest.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    canActivate: [guestGuard],          // ← era authGuard
+    component: Login,
+  },
+  {
     path: '',
     component: MainLayoutComponent,
+    canActivate: [authGuard],
     children: [
-      {
-        path: '',
-        redirectTo: 'colaboradores',
-        pathMatch: 'full'
-      },
-      {
-        path: 'colaboradores',
-        component: ColaboradoresList          // ← la lista (la tabla)
-      },
-      {
-        path: 'colaboradores/:id',
-        component: ColaboradorDetail          // ← el detalle (para después)
-      },
-      {
-        path: 'clientes',
-        component: ClientesList
-      },
-      {
-        path: 'clientes/:id',
-        component: ClienteDetalle
-      },
-      {
-        path: 'dashboard',
-        component: DashboardHome
-      },
-      {
-        path: 'plan-carrera',
-        component: PlanCarreraList
-      },
-      {
-        path: 'evaluaciones',
-        component: EvaluacionesList
-      },
-      {
-        path: 'analisis',
-        component: AnalisisHome
-      },
-      {
-        path: 'reportes',
-        component: ReportesList
-      },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardHome },
+      { path: 'colaboradores', component: ColaboradoresList },
+      { path: 'colaboradores/:id', component: ColaboradorDetail },
+      { path: 'clientes', component: ClientesList },
+      { path: 'clientes/:id', component: ClienteDetalle },
+      { path: 'plan-carrera', component: PlanCarreraList },
+      { path: 'evaluaciones', component: EvaluacionesList },
+      { path: 'analisis', component: AnalisisHome },
+      { path: 'reportes', component: ReportesList },
       {
         path: 'usuarios',
-        component: UsuariosList
+        component: UsuariosList,
+        canActivate: [roleGuard],
+        data: { roles: ['admin'] },
       },
       {
         path: 'tecnologias',
-        component: TecnologiasList
-      }
-
-    ]
-  }
+        component: TecnologiasList,
+        canActivate: [roleGuard],
+        data: { roles: ['admin'] },
+      },
+    ],
+  },
+  { path: '**', redirectTo: '' },
 ];
