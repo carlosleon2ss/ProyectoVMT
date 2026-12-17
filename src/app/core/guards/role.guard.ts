@@ -7,5 +7,5 @@ export const roleGuard: CanActivateFn = async (route) => {
   const router = inject(Router);
   const roles = route.data['roles'] as string[];
   const rol = await auth.getRol();           // lee de profiles
-  return roles.includes(rol) ? true : router.createUrlTree(['/dashboard']);
+  return rol && roles.includes(rol) ? true : router.createUrlTree(['/dashboard']);
 };

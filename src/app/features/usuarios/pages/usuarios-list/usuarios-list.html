@@ -1,1 +1,50 @@
-<p>usuarios-list works!</p>
+<section class="page-header">
+  <div>
+    <h1>Gestión de usuarios</h1>
+    <p class="subtitle">Roles y permisos de acceso a VmtFabric</p>
+  </div>
+  <button type="button" class="btn-nuevo" (click)="abrirNuevoUsuario()">
+    + Nuevo usuario
+  </button>
+</section>
+
+<div class="table-card">
+  @if (cargando()) {
+    <p class="estado-msg">Cargando usuarios...</p>
+  } @else if (error()) {
+    <p class="estado-msg error">{{ error() }}</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>NOMBRE</th>
+          <th>CORREO</th>
+          <th>ROL</th>
+          <th>ESTADO</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuarios(); track u.id) {
+          <tr>
+            <td class="col-nombre">{{ nombreVisible(u) }}</td>
+            <td class="col-correo">{{ u.email }}</td>
+            <td>
+              <span class="badge-rol" [class]="'rol-' + u.rol">
+                {{ etiquetaRol(u.rol) }}
+              </span>
+            </td>
+            <td>
+              <span class="badge-estado" [class.inactivo]="!u.activo">
+                {{ u.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="estado-msg">No hay usuarios registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

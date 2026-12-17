@@ -14,6 +14,10 @@ export class Header {
   private auth = inject(AuthService);
   private router = inject(Router);
 
+  protected perfil = this.auth.perfil;
+  protected nombre = this.auth.nombreVisible;
+  protected rolLabel = this.auth.rolLabel;
+  
   async cerrarSesion() {
     await this.auth.logout();
     await this.router.navigate(['/login']);
