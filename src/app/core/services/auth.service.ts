@@ -2,8 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { Rol } from '../../features/usuarios/models/usuario.model';
 
-export type {Rol};
-
+export type { Rol };
 
 export interface Perfil {
   id: string;
@@ -13,11 +12,17 @@ export interface Perfil {
   activo: boolean;
 }
 
+// <-- Nueva clase de error exportada
+export class UsuarioInactivoError extends Error {
+  constructor() {
+    super('Usuario inactivo');
+  }
+}
+
 const ROL_LABEL: Record<Rol, string> = {
   admin: 'Admin',
   gestor: 'Gestor',
   consulta: 'Consulta',
- 
 };
 
 @Injectable({ providedIn: 'root' })
@@ -26,6 +31,9 @@ export class AuthService {
 
   /** Perfil del usuario logueado (null si no hay sesión o aún carga) */
   readonly perfil = signal<Perfil | null>(null);
+
+  /** Token JWT de la sesión actual (para el interceptor HTTP) */
+  readonly accessToken = signal<string | null>(null);
 
   readonly nombreVisible = computed(() => {
     const p = this.perfil();
@@ -43,6 +51,8 @@ export class AuthService {
 
   constructor() {
     this.supabase.auth.onAuthStateChange((evento, session) => {
+      this.accessToken.set(session?.access_token ?? null);
+
       if (session?.user) {
         // setTimeout evita un bloqueo conocido de supabase-js:
         // no se deben hacer otras llamadas a Supabase dentro de este callback.
@@ -53,14 +63,22 @@ export class AuthService {
     });
   }
 
+  // <-- Actualizado: comprueba activo justo después de autenticar
   async login(email: string, password: string) {
-    const { error } = await this.supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await this.supabase.auth.signInWithPassword({ email, password });
     if (error) throw error;
+
+    const perfil = await this.cargarPerfil(data.user.id, data.user.email ?? '');
+    if (!perfil || !perfil.activo) {
+      await this.logout();
+      throw new UsuarioInactivoError();
+    }
   }
 
   async logout() {
     await this.supabase.auth.signOut();
     this.perfil.set(null);
+    this.accessToken.set(null);
   }
 
   async getSession() {
@@ -68,14 +86,19 @@ export class AuthService {
     return data.session;
   }
 
-  async getRol(): Promise<Rol | null> {
+  // <-- Nuevo método público
+  async getPerfil(): Promise<Perfil | null> {
     const actual = this.perfil();
-    if (actual) return actual.rol;
+    if (actual) return actual;
 
     const session = await this.getSession();
     if (!session) return null;
-    const perfil = await this.cargarPerfil(session.user.id, session.user.email ?? '');
-    return perfil?.rol ?? null;
+    return this.cargarPerfil(session.user.id, session.user.email ?? '');
+  }
+
+  // <-- Simplificado usando getPerfil()
+  async getRol(): Promise<Rol | null> {
+    return (await this.getPerfil())?.rol ?? null;
   }
 
   private async cargarPerfil(id: string, emailSesion: string): Promise<Perfil | null> {
@@ -94,5 +117,10 @@ export class AuthService {
 
     this.perfil.set(data as Perfil);
     return data as Perfil;
+  }
+
+  async establecerPassword(password: string) {
+    const { error } = await this.supabase.auth.updateUser({ password });
+    if (error) throw error;
   }
 }

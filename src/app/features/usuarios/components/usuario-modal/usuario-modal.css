@@ -1,0 +1,93 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 37, 64, 0.55);
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.modal {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    margin: 0;
+    color: #0f2540;
+}
+
+.sub {
+    margin: 4px 0 18px;
+    color: #6b7a8c;
+    font-size: 14px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+input,
+select {
+    padding: 11px 12px;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.campo-error {
+    color: #c0392b;
+    font-size: 12px;
+}
+
+.alerta {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fdecea;
+    color: #c0392b;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primario {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #0b192c;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-sec {
+    padding: 11px 18px;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+}

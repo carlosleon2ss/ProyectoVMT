@@ -15,12 +15,17 @@ import { Login } from './features/auth/login/login';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { EstablecerPassword } from './features/auth/establecer-password/establecer-password';
 
 export const routes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],          // ← era authGuard
     component: Login,
+  },
+  {
+    path: 'establecer-password',
+    component: EstablecerPassword,
   },
   {
     path: '',

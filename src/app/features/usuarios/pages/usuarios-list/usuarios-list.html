@@ -8,6 +8,12 @@
   </button>
 </section>
 
+@if (mensaje(); as m) {
+  <div class="aviso" [class.aviso-error]="m.tipo === 'error'" role="status">
+    {{ m.texto }}
+  </div>
+}
+
 <div class="table-card">
   @if (cargando()) {
     <p class="estado-msg">Cargando usuarios...</p>
@@ -34,9 +40,17 @@
               </span>
             </td>
             <td>
-              <span class="badge-estado" [class.inactivo]="!u.activo">
-                {{ u.activo ? 'Activo' : 'Inactivo' }}
-              </span>
+              <button
+                type="button"
+                class="badge-estado"
+                [class.inactivo]="!u.activo"
+                [disabled]="esUsuarioActual(u) || cambiandoId() === u.id"
+                [title]="esUsuarioActual(u)
+                  ? 'No puedes cambiar tu propio estado'
+                  : (u.activo ? 'Clic para desactivar' : 'Clic para activar')"
+                (click)="onToggleEstado(u)">
+                {{ cambiandoId() === u.id ? '...' : (u.activo ? 'Activo' : 'Inactivo') }}
+              </button>
             </td>
           </tr>
         } @empty {
@@ -48,3 +62,9 @@
     </table>
   }
 </div>
+
+@if (mostrarModal()) {
+  <app-usuario-modal
+    (cerrar)="mostrarModal.set(false)"
+    (creado)="onCreado()" />
+}
